@@ -4,17 +4,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:600 1.3rem Caveat,'Segoe Script',cursive;color:#fff;background:linear-gradient(160deg,#ff4d6d,#7b2ff7 55%,#1e90ff) fixed;overflow-x:hidden}
+body{margin:0;min-height:100vh;font:600 clamp(1.5rem,3.4vw,2.1rem) Caveat,'Segoe Script',cursive;color:#fff;background:radial-gradient(circle at 50% 0,#c2506b,#5a2a6e 55%,#26143f) fixed;overflow-x:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50}
-.card{max-width:540px;margin:7vh auto;padding:28px;text-align:center;background:#ffffff2b;backdrop-filter:blur(8px);border:2px solid #fff6;border-radius:30px}
-h1{font:700 clamp(2rem,8vw,3.4rem) 'Mountains of Christmas',cursive;margin:.2em 0;text-shadow:0 3px 0 #0b5d3b}
-.cd{display:flex;gap:10px;justify-content:center;margin:18px 0}
-.cd div{background:#fff;color:#0b5d3b;border-radius:18px;padding:10px;min-width:70px;font:700 2rem 'Mountains of Christmas'}
-.cd small{display:block;font:700 1.1rem Caveat;color:#e63946}
-input,select,textarea,button{font:inherit;border-radius:14px;border:2px solid #fff9;padding:8px 14px}
-button{background:#e63946;color:#fff;cursor:pointer;border-color:#fff}
+.card{width:min(94vw,820px);margin:6vh auto;padding:clamp(24px,5vw,64px);text-align:center;color:#5a3a22;background:radial-gradient(ellipse at 30% 10%,#fff8e3,#f5e2b4);border:6px double #d4a017;border-radius:34px;box-shadow:0 20px 60px #0007,inset 0 0 50px #c9962f55}
+h1{font:700 clamp(2.6rem,10vw,5.2rem) 'Mountains of Christmas',cursive;margin:.2em 0;color:#0b5d3b;text-shadow:0 2px 0 #fff9}
+.cd{display:flex;gap:clamp(8px,2vw,18px);justify-content:center;margin:24px 0}
+.cd div{background:#0b5d3b;color:#fff3c4;border:3px solid #d4a017;border-radius:22px;padding:clamp(10px,2vw,22px);min-width:clamp(68px,17vw,150px);font:700 clamp(2.2rem,9vw,4.6rem) 'Mountains of Christmas'}
+.cd small{display:block;font:700 clamp(1.1rem,3vw,1.6rem) Caveat;color:#ffd166}
+input,select,textarea,button{font:inherit;border-radius:14px;border:2px solid #d4a017;background:#fffaf0;color:#4a2f17;padding:8px 14px}
+button{background:#b5283a;color:#fff6dc;cursor:pointer;border-color:#d4a017}
 button:hover{filter:brightness(1.1)}
-summary{cursor:pointer;opacity:.6;margin-top:10px}
+[hidden]{display:none!important}#ow{margin-top:14px;background:#0b5d3b}#ob{margin-top:12px}#cd{max-width:100%}
 #err{min-height:1.5em}
 .sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
 .full{height:100vh}.mini{height:500px;border-radius:20px}
@@ -23,6 +23,9 @@ summary{cursor:pointer;opacity:.6;margin-top:10px}
 .orb{position:absolute;top:9%;right:9%;width:70px;height:70px;border-radius:50%}
 .ban{position:absolute;top:4%;z-index:2;max-width:92%;text-align:center;padding:8px 44px;color:#fff;background:var(--bc);font:700 clamp(1.3rem,5vw,2.3rem) 'Mountains of Christmas',cursive;text-shadow:0 2px 0 #0004;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 50%,100% 100%,0 100%,20px 50%)}
 .tip{position:absolute;bottom:2%;z-index:2;margin:0;color:#0b5d3b;font-size:1.3rem}
+.sc::before{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 14%,#fff,#0000),radial-gradient(2px 2px at 30% 28%,#fffc,#0000),radial-gradient(3px 3px at 55% 10%,#fff,#0000),radial-gradient(2px 2px at 72% 30%,#fffc,#0000),radial-gradient(2px 2px at 88% 16%,#fff,#0000),radial-gradient(2px 2px at 20% 42%,#fff9,#0000);animation:tw 3s ease-in-out infinite alternate}
+.sc::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 140px #1a0b2e88;z-index:3}
+.gnd{box-shadow:0 -10px 0 -2px #ffffff66}
 .back{position:fixed;top:10px;left:10px;z-index:55}
 .lt{animation:tw 1.4s ease-in-out infinite alternate}
 .tp{animation:tw 1s ease-in-out infinite alternate}
@@ -35,6 +38,8 @@ summary{cursor:pointer;opacity:.6;margin-top:10px}
 .par{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;padding:46px 40px;color:#4a2f17;border-radius:6px 16px 8px 20px;background:radial-gradient(ellipse at 30% 15%,#fbf0cf,#ecd49b 60%,#d1a661);box-shadow:inset 0 0 70px #8b5a2b99,0 20px 60px #000a;animation:unf .5s cubic-bezier(.2,1.3,.4,1)}
 .tx{font:700 clamp(1.4rem,3.8vw,1.9rem)/1.35 Caveat,'Segoe Script',cursive;white-space:pre-wrap}
 .par .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#7a4b1e;font-size:1.4rem}
+.tx::first-letter{font-size:1.7em;color:#9b2226}.h{visibility:hidden}.typing .v::after{content:'|';animation:tw .5s steps(2) infinite}
+.seal{width:54px;height:54px;border-radius:50%;margin:18px 0 0 auto;display:grid;place-items:center;font-size:1.6rem;color:#ffd6d6;background:radial-gradient(circle at 35% 30%,#e5383b,#8c1c13);box-shadow:0 3px 8px #0006;opacity:0;transition:opacity .8s}.done .seal{opacity:1}
 @keyframes unf{from{transform:scale(.3) rotate(-6deg);opacity:0}}
 .st{max-width:1250px;margin:12px auto;padding:18px;background:#fffdf8;color:#2b1a0e;border-radius:22px;font:15px system-ui,sans-serif}
 .st h2{margin:0;font:700 2rem 'Mountains of Christmas',cursive;color:#0b5d3b}
@@ -74,8 +79,8 @@ const mel=()=>new Date(Date.now()+396e5),unl=()=>{const m=mel();return m.getUTCM
 const target=()=>Date.UTC(mel().getUTCFullYear(),11,24,13);
 function home(){clearInterval(iv);const L=unl();
 app.innerHTML=`<div class="card">${L?`<h1>🎄 It's Christmas!</h1><p>Type your secret code to open your very own tree 🎁</p><input id="cd" placeholder="Your code" autocomplete="off"> <button id="go">Open 🎅</button>`
-:`<h1>🎅 Christmas is coming!</h1><div class="cd">${[['d','days'],['h','hours'],['m','mins'],['s','secs']].map(([k,n])=>`<div><span id="t${k}">00</span><small>${n}</small></div>`).join('')}</div><p>Your tree unlocks at midnight on Christmas morning, Melbourne time 🎁</p><details><summary>✦</summary><input id="cd" placeholder="Owner code" autocomplete="off"> <button id="go">Go</button></details>`}<p id="err"></p></div>`;
-$('#go').onclick=()=>go($('#cd').value);$('#cd').onkeydown=e=>e.key=='Enter'&&go(e.target.value);
+:`<h1>🎅 Christmas is coming!</h1><div class="cd">${[['d','days'],['h','hours'],['m','mins'],['s','secs']].map(([k,n])=>`<div><span id="t${k}">00</span><small>${n}</small></div>`).join('')}</div><p>Your tree unlocks at midnight on Christmas morning, Melbourne time 🎁</p><button id="ow">🔑 Owner login</button><div id="ob" hidden><input id="cd" placeholder="Master code" autocomplete="off"> <button id="go">Go</button></div>`}<p id="err"></p></div>`;
+if(!L)$('#ow').onclick=()=>{$('#ow').hidden=true;$('#ob').hidden=false;$('#cd').focus()};$('#go').onclick=()=>go($('#cd').value);$('#cd').onkeydown=e=>e.key=='Enter'&&go(e.target.value);
 if(!L){const tick=()=>{let s=Math.max(0,(target()-Date.now())/1e3|0);const v={d:s/86400|0,h:s/3600%24|0,m:s/60%60|0,s:s%60};for(const k in v)$('#t'+k).textContent=String(v[k]).padStart(2,'0');if(unl())home()};tick();iv=setInterval(tick,1000)}}
 async function go(code){const er=$('#err');code=code.trim();if(!code)return;er.textContent='✨ checking…';
 if(!XMAS){if(confirm('No trees exist yet. Use "'+code+'" as your master (owner) code? Remember it!')){master=code;try{D=JSON.parse(localStorage.xmasDraft)}catch(e){}if(!D||!D.friends)D={friends:[]};return studio()}er.textContent='';return}
@@ -85,7 +90,7 @@ if(!unl()){er.textContent='Not quite… 🎁';return}
 const id=await idOf(code),e=XMAS.f.find(x=>x.id==id),f=e&&await unseal(e.b,code);
 f?full(f):er.textContent="Hmm, that code doesn't match. Try again! 🎄"}
 /* ---------- the tree scene ---------- */
-const BG={night:['#0b1d4d','#4b2a9a','#fffbe0'],dusk:['#ff7e5f','#6a3093','#ffd166'],aurora:['#041f33','#12a38a','#e8fff6'],summer:['#ffb347','#00b4d8','#fff3a0']};
+const BG={night:['#1b1446','#6b3a8f','#fffbe0'],dusk:['#ff9e7a','#8e3b6e','#ffd166'],aurora:['#041f33','#12a38a','#e8fff6'],summer:['#ffb347','#00b4d8','#fff3a0']};
 const GR={forest:['#0a4d2e','#0d6b3f'],pine:['#062f22','#0b5a40'],emerald:['#0a5c3a','#10905c']};
 const LC={multi:['#ff595e','#ffca3a','#8ac926','#1982c4','#ff7bd5'],warm:['#ffd166','#ffb347'],cool:['#9be7ff','#c8b6ff'],white:['#fff']};
 const GC=['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#9b5de5'],TI=[[60,190,80],[130,270,115],[200,350,150],[270,430,180]];
@@ -104,7 +109,11 @@ s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}"/><re
 if(!i)s+=`<g transform="translate(${x+w/2} ${y-24}) scale(1.2)"><g class="env"><rect x="-24" y="-18" width="48" height="36" fill="#0000"/><rect x="-16" y="-11" width="32" height="22" rx="3" fill="#fff7e0" stroke="#b8860b"/><path d="M-16-11L0 3 16-11" fill="#f3e2b8" stroke="#b8860b"/><circle cy="2" r="4" fill="#e63946"/></g></g>`}
 return`<div class="sc ${c}" style="background:linear-gradient(${bg[0]},${bg[1]})"><div class="orb" style="background:${bg[2]};box-shadow:0 0 40px ${bg[2]}"></div><div class="ban" style="--bc:${esc(f.bannerCol)}">${esc(f.banner||'Merry Christmas, '+f.name)}</div><div class="gnd" style="background:${sand?'#f6d99b':'#fff'}"></div><svg class="tr" viewBox="0 0 400 490">${s}</svg><p class="tip">Tap the little letter ✉️</p></div>`}
 function mount(el,f,c){el.innerHTML=sceneHTML(f,c);el.querySelector('.env').onclick=()=>letter(f)}
-function letter(f){const m=document.createElement('div');m.className='mod';m.innerHTML='<div class="par"><button class="x">✕</button><div class="tx"></div></div>';m.querySelector('.tx').textContent=f.letter+'\n\n'+f.sign;m.onclick=e=>{if(e.target==m||e.target.className=='x')m.remove()};document.body.appendChild(m)}
+function letter(f){const m=document.createElement('div');m.className='mod';m.innerHTML='<div class="par typing"><button class="x">✕</button><div class="tx"><span class="v"></span><span class="h"></span></div><div class="seal">♥</div></div>';
+const t=f.letter+'\n\n'+f.sign,v=m.querySelector('.v'),h=m.querySelector('.h'),p=m.querySelector('.par');let i=0,tm;h.textContent=t;
+const fin=()=>{clearInterval(tm);v.textContent=t;h.textContent='';p.classList.replace('typing','done')};
+tm=setInterval(()=>{i++;v.textContent=t.slice(0,i);h.textContent=t.slice(i);if(i>=t.length)fin()},Math.max(10,Math.min(45,7000/t.length)));
+m.onclick=e=>{if(e.target==m||e.target.className=='x'){clearInterval(tm);m.remove()}else if(p.classList.contains('typing'))fin()};document.body.appendChild(m)}
 function full(f,back){app.innerHTML=(back?'<button class="back">← Studio</button>':'')+'<div id="fs"></div>';mount($('#fs'),f,'full');if(back)$('.back').onclick=back}
 /* ---------- owner studio ---------- */
 const SP=[['name','Friend name','t'],['code','Secret code','t'],['banner','Banner text (blank = "Merry Christmas, Name")','t'],['sign','Sign-off','t'],['letter','Letter','a'],
