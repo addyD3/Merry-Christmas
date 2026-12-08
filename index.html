@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 1.3rem Caveat,'Segoe Script',cursive;color:#fff;background:linear-gradient(160deg,#ff4d6d,#7b2ff7 55%,#1e90ff) fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+.card{max-width:540px;margin:7vh auto;padding:28px;text-align:center;background:#ffffff2b;backdrop-filter:blur(8px);border:2px solid #fff6;border-radius:30px}
+h1{font:700 clamp(2rem,8vw,3.4rem) 'Mountains of Christmas',cursive;margin:.2em 0;text-shadow:0 3px 0 #0b5d3b}
+.cd{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.cd div{background:#fff;color:#0b5d3b;border-radius:18px;padding:10px;min-width:70px;font:700 2rem 'Mountains of Christmas'}
+.cd small{display:block;font:700 1.1rem Caveat;color:#e63946}
+input,select,textarea,button{font:inherit;border-radius:14px;border:2px solid #fff9;padding:8px 14px}
+button{background:#e63946;color:#fff;cursor:pointer;border-color:#fff}
+button:hover{filter:brightness(1.1)}
+summary{cursor:pointer;opacity:.6;margin-top:10px}
+#err{min-height:1.5em}
+.sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.full{height:100vh}.mini{height:500px;border-radius:20px}
+.tr{width:min(94%,540px);max-height:80%;z-index:1}
+.gnd{position:absolute;bottom:-4%;left:-10%;right:-10%;height:14%;border-radius:50% 50% 0 0}
+.orb{position:absolute;top:9%;right:9%;width:70px;height:70px;border-radius:50%}
+.ban{position:absolute;top:4%;z-index:2;max-width:92%;text-align:center;padding:8px 44px;color:#fff;background:var(--bc);font:700 clamp(1.3rem,5vw,2.3rem) 'Mountains of Christmas',cursive;text-shadow:0 2px 0 #0004;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 50%,100% 100%,0 100%,20px 50%)}
+.tip{position:absolute;bottom:2%;z-index:2;margin:0;color:#0b5d3b;font-size:1.3rem}
+.back{position:fixed;top:10px;left:10px;z-index:55}
+.lt{animation:tw 1.4s ease-in-out infinite alternate}
+.tp{animation:tw 1s ease-in-out infinite alternate}
+.o{animation:sw 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.env{cursor:pointer;animation:bob 1.5s ease-in-out infinite;filter:drop-shadow(0 0 7px gold)}
+@keyframes tw{from{opacity:1}to{opacity:.3}}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.mod{position:fixed;inset:0;z-index:60;background:#000a;display:grid;place-items:center;padding:14px}
+.par{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;padding:46px 40px;color:#4a2f17;border-radius:6px 16px 8px 20px;background:radial-gradient(ellipse at 30% 15%,#fbf0cf,#ecd49b 60%,#d1a661);box-shadow:inset 0 0 70px #8b5a2b99,0 20px 60px #000a;animation:unf .5s cubic-bezier(.2,1.3,.4,1)}
+.tx{font:700 clamp(1.4rem,3.8vw,1.9rem)/1.35 Caveat,'Segoe Script',cursive;white-space:pre-wrap}
+.par .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#7a4b1e;font-size:1.4rem}
+@keyframes unf{from{transform:scale(.3) rotate(-6deg);opacity:0}}
+.st{max-width:1250px;margin:12px auto;padding:18px;background:#fffdf8;color:#2b1a0e;border-radius:22px;font:15px system-ui,sans-serif}
+.st h2{margin:0;font:700 2rem 'Mountains of Christmas',cursive;color:#0b5d3b}
+.st input,.st select,.st textarea,.st button{font:15px system-ui,sans-serif;padding:6px 10px;border:1px solid #c9b8a8}
+.st button{border-color:#e63946}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hd h2{flex:1}
+.cols{display:grid;grid-template-columns:250px 1fr 1fr;gap:18px;margin-top:12px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+label{display:block;margin:7px 0;font-weight:600}
+label input,label select,label textarea{width:100%;display:block;margin-top:3px;font-weight:400}
+input[type=color]{height:36px;padding:2px}
+#list{list-style:none;padding:0;margin:0 0 10px}
+#list li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px;border-radius:10px;cursor:pointer;flex-wrap:wrap}
+#list li.on{background:#ffe3e6}#list code{background:#eee;padding:2px 6px;border-radius:6px}
+.hint{color:#6b5a4a;font-size:13px}
+</style></head><body>
+<canvas id="snow"></canvas><main id="app"></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),te=new TextEncoder(),td=new TextDecoder();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let XMAS=window.XMAS||null,D=null,master='',iv;
+/* ---------- crypto: each letter is locked with its friend's code ---------- */
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=c=>c.trim().toLowerCase();
+async function key(code,salt){const k=await crypto.subtle.importKey('raw',te.encode(norm(code)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(o,code){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},await key(code,s),te.encode(JSON.stringify(o)));return{s:b64(s),i:b64(i),c:b64(new Uint8Array(c))}}
+async function unseal(b,code){try{return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.i)},await key(code,ub(b.s)),ub(b.c))))}catch(e){return null}}
+async function idOf(code){const h=await crypto.subtle.digest('SHA-256',te.encode('xmas:'+norm(code)));return[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* ---------- snow ---------- */
+const cv=$('#snow'),cx=cv.getContext('2d');let W,H;const fl=[];
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();onresize=rs;
+for(let i=0;i<130;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.5,v:.4+Math.random()*1.2,p:Math.random()*6});
+(function t(){cx.clearRect(0,0,W,H);cx.fillStyle='#fff';fl.forEach(f=>{f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.6;if(f.y>H){f.y=-5;f.x=Math.random()*W}cx.globalAlpha=.45+f.r/8;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(t)})();
+/* ---------- countdown (Melbourne, AEDT = UTC+11) ---------- */
+const mel=()=>new Date(Date.now()+396e5),unl=()=>{const m=mel();return m.getUTCMonth()==11&&m.getUTCDate()>=25};
+const target=()=>Date.UTC(mel().getUTCFullYear(),11,24,13);
+function home(){clearInterval(iv);const L=unl();
+app.innerHTML=`<div class="card">${L?`<h1>🎄 It's Christmas!</h1><p>Type your secret code to open your very own tree 🎁</p><input id="cd" placeholder="Your code" autocomplete="off"> <button id="go">Open 🎅</button>`
+:`<h1>🎅 Christmas is coming!</h1><div class="cd">${[['d','days'],['h','hours'],['m','mins'],['s','secs']].map(([k,n])=>`<div><span id="t${k}">00</span><small>${n}</small></div>`).join('')}</div><p>Your tree unlocks at midnight on Christmas morning, Melbourne time 🎁</p><details><summary>✦</summary><input id="cd" placeholder="Owner code" autocomplete="off"> <button id="go">Go</button></details>`}<p id="err"></p></div>`;
+$('#go').onclick=()=>go($('#cd').value);$('#cd').onkeydown=e=>e.key=='Enter'&&go(e.target.value);
+if(!L){const tick=()=>{let s=Math.max(0,(target()-Date.now())/1e3|0);const v={d:s/86400|0,h:s/3600%24|0,m:s/60%60|0,s:s%60};for(const k in v)$('#t'+k).textContent=String(v[k]).padStart(2,'0');if(unl())home()};tick();iv=setInterval(tick,1000)}}
+async function go(code){const er=$('#err');code=code.trim();if(!code)return;er.textContent='✨ checking…';
+if(!XMAS){if(confirm('No trees exist yet. Use "'+code+'" as your master (owner) code? Remember it!')){master=code;try{D=JSON.parse(localStorage.xmasDraft)}catch(e){}if(!D||!D.friends)D={friends:[]};return studio()}er.textContent='';return}
+const m=await unseal(XMAS.m,code);
+if(m){master=code;D=m;try{const d=JSON.parse(localStorage.xmasDraft);if(d&&d.friends)D=d}catch(e){}return studio()}
+if(!unl()){er.textContent='Not quite… 🎁';return}
+const id=await idOf(code),e=XMAS.f.find(x=>x.id==id),f=e&&await unseal(e.b,code);
+f?full(f):er.textContent="Hmm, that code doesn't match. Try again! 🎄"}
+/* ---------- the tree scene ---------- */
+const BG={night:['#0b1d4d','#4b2a9a','#fffbe0'],dusk:['#ff7e5f','#6a3093','#ffd166'],aurora:['#041f33','#12a38a','#e8fff6'],summer:['#ffb347','#00b4d8','#fff3a0']};
+const GR={forest:['#0a4d2e','#0d6b3f'],pine:['#062f22','#0b5a40'],emerald:['#0a5c3a','#10905c']};
+const LC={multi:['#ff595e','#ffca3a','#8ac926','#1982c4','#ff7bd5'],warm:['#ffd166','#ffb347'],cool:['#9be7ff','#c8b6ff'],white:['#fff']};
+const GC=['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#9b5de5'],TI=[[60,190,80],[130,270,115],[200,350,150],[270,430,180]];
+function seed(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function orn(sh,x,y,c){const p={ball:`<circle r="9" fill="${c}"/><circle cx="-3" cy="-3" r="2.5" fill="#fff9"/><rect x="-2" y="-13" width="4" height="5" fill="#ffd166"/>`,
+star:`<path d="M0-11L3-3.5 11-3.5 5 1.5 7 10 0 5-7 10-5 1.5-11-3.5-3-3.5Z" fill="${c}"/>`,heart:`<path d="M0 9C-14-2-8-12 0-5 8-12 14-2 0 9Z" fill="${c}"/>`,
+bell:`<path d="M-8 6Q-8-8 0-8T8 6Z" fill="${c}"/><circle cy="8" r="2.5" fill="#ffd166"/>`}[sh];return`<g transform="translate(${x} ${y})"><g class="o">${p}</g></g>`}
+function sceneHTML(f,c){const bg=BG[f.bg]||BG.night,g=GR[f.tree]||GR.forest,lc=LC[f.lights]||LC.multi,cs=[f.c1,f.c2,f.c3],r=seed(f.name+f.code),sand=f.bg=='summer';let s=`<ellipse cx="200" cy="480" rx="190" ry="12" fill="${sand?'#f6d99b':'#fff'}"/><rect x="180" y="425" width="40" height="55" fill="#5a3a22"/>`;
+[...TI].reverse().forEach(([t,b,w],i)=>s+=`<polygon points="200,${t} ${200-w},${b} ${200+w},${b}" fill="${g[i%2]}" stroke="#03170e" stroke-width="2" stroke-linejoin="round"/>`);
+let n=0;TI.forEach(([t,b,w])=>{for(let k=0;k<9;k++){const u=k/8;s+=`<circle class="lt" cx="${200-w*.7+u*w*1.4}" cy="${b-22+Math.sin(u*Math.PI)*12}" r="4.5" fill="${lc[n%lc.length]}" style="animation-delay:${n%5*.3}s"/>`;n++}});
+n=0;TI.forEach(([t,b,w])=>{for(let k=0;k<3;k++){const y=t+(b-t)*(.3+.55*r()),hw=w*(y-t)/(b-t)*.8,x=200+(r()*2-1)*hw;s+=orn(f.orn=='mix'?['ball','star','heart','bell'][n%4]:f.orn||'ball',x,y,cs[n%3]);n++}});
+s+=`<path class="tp" transform="translate(200 50) scale(2.3)" d="M0-11L3-3.5 11-3.5 5 1.5 7 10 0 5-7 10-5 1.5-11-3.5-3-3.5Z" fill="#ffd166" stroke="#fff3b0"/>`;
+const xs=[96,262,40,318,150,214],N=Math.min(6,Math.max(2,+f.gifts||4));
+for(let i=0;i<N;i++){const w=46+i*13%22,h=34+i*9%20,x=xs[i],y=478-h,col=GC[(i*2+(r()*6|0))%6],rb=i%2?'#fff':'#ffd166';
+s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${col}"/><rect x="${x+w/2-4}" y="${y}" width="8" height="${h}" fill="${rb}"/><rect x="${x}" y="${y+h*.35}" width="${w}" height="7" fill="${rb}"/><ellipse cx="${x+w/2-7}" cy="${y-4}" rx="8" ry="5" fill="${rb}"/><ellipse cx="${x+w/2+7}" cy="${y-4}" rx="8" ry="5" fill="${rb}"/>`;
+if(!i)s+=`<g transform="translate(${x+w/2} ${y-24}) scale(1.2)"><g class="env"><rect x="-24" y="-18" width="48" height="36" fill="#0000"/><rect x="-16" y="-11" width="32" height="22" rx="3" fill="#fff7e0" stroke="#b8860b"/><path d="M-16-11L0 3 16-11" fill="#f3e2b8" stroke="#b8860b"/><circle cy="2" r="4" fill="#e63946"/></g></g>`}
+return`<div class="sc ${c}" style="background:linear-gradient(${bg[0]},${bg[1]})"><div class="orb" style="background:${bg[2]};box-shadow:0 0 40px ${bg[2]}"></div><div class="ban" style="--bc:${esc(f.bannerCol)}">${esc(f.banner||'Merry Christmas, '+f.name)}</div><div class="gnd" style="background:${sand?'#f6d99b':'#fff'}"></div><svg class="tr" viewBox="0 0 400 490">${s}</svg><p class="tip">Tap the little letter ✉️</p></div>`}
+function mount(el,f,c){el.innerHTML=sceneHTML(f,c);el.querySelector('.env').onclick=()=>letter(f)}
+function letter(f){const m=document.createElement('div');m.className='mod';m.innerHTML='<div class="par"><button class="x">✕</button><div class="tx"></div></div>';m.querySelector('.tx').textContent=f.letter+'\n\n'+f.sign;m.onclick=e=>{if(e.target==m||e.target.className=='x')m.remove()};document.body.appendChild(m)}
+function full(f,back){app.innerHTML=(back?'<button class="back">← Studio</button>':'')+'<div id="fs"></div>';mount($('#fs'),f,'full');if(back)$('.back').onclick=back}
+/* ---------- owner studio ---------- */
+const SP=[['name','Friend name','t'],['code','Secret code','t'],['banner','Banner text (blank = "Merry Christmas, Name")','t'],['sign','Sign-off','t'],['letter','Letter','a'],
+['bg','Backdrop','s',{night:'Starry night',dusk:'Sunset glow',aurora:'Aurora',summer:'Aussie summer'}],['tree','Tree green','s',{forest:'Forest',pine:'Deep pine',emerald:'Emerald'}],
+['lights','Lights','s',{multi:'Rainbow',warm:'Warm gold',cool:'Icy blue',white:'White'}],['orn','Ornament shape','s',{ball:'Baubles',star:'Stars',heart:'Hearts',bell:'Bells',mix:'Mixed'}],
+['c1','Ornament colour 1','c'],['c2','Ornament colour 2','c'],['c3','Ornament colour 3','c'],['bannerCol','Banner colour','c'],['gifts','Presents (2-6)','n']];
+const blank=()=>({name:'New friend',code:['HOLLY','TINSEL','JINGLE','COCOA','SLEIGH','MERRY'][Math.random()*6|0]+'-'+(1000+Math.random()*9000|0),banner:'',sign:'Merry Christmas! Love, me x',letter:'Dear friend,\n\nWrite your Christmas message here…',bg:'night',tree:'forest',lights:'multi',orn:'ball',c1:'#e63946',c2:'#ffd166',c3:'#4cc9f0',bannerCol:'#e63946',gifts:4});
+function studio(){let sel=0,tm;const save=()=>{try{localStorage.xmasDraft=JSON.stringify(D)}catch(e){}};
+app.innerHTML=`<div class="st"><div class="hd"><h2>🎅 Studio</h2><button id="cp">Copy all codes</button><button id="ex">⬇ Export data.js</button><button id="lo">Exit</button></div>
+<p class="hint">Edit trees, then <b>Export data.js</b> and upload it to GitHub next to index.html (replace the old one). Unexported edits stay as a draft in this browser only.</p>
+<div class="cols"><aside><ul id="list"></ul><button id="add">＋ Add friend</button></aside><section id="form"></section><section id="pv"></section></div></div>`;
+const L=$('#list'),Fm=$('#form'),P=$('#pv');
+const list=()=>L.innerHTML=D.friends.map((f,i)=>`<li class="${i==sel?'on':''}" data-i="${i}"><b>${esc(f.name)}</b><code>${esc(f.code)}</code><span><button data-v="1">👁</button> <button data-x="1">🗑</button></span></li>`).join('')||'<li>No friends yet</li>';
+const prev=()=>{const f=D.friends[sel];f?mount(P,f,'mini'):P.innerHTML=''};
+function form(){const f=D.friends[sel];if(!f){Fm.innerHTML='<p>Add your first friend ←</p>';return prev()}
+Fm.innerHTML=SP.map(([k,l,t,o])=>`<label>${l}${t=='a'?`<textarea data-k="${k}" rows="9">${esc(f[k])}</textarea>`:t=='s'?`<select data-k="${k}">${Object.entries(o).map(([v,n])=>`<option value="${v}"${f[k]==v?' selected':''}>${n}</option>`).join('')}</select>`:`<input data-k="${k}" type="${t=='c'?'color':t=='n'?'number':'text'}" value="${esc(f[k])}"${t=='n'?' min="2" max="6"':''}>`}</label>`).join('');prev()}
+Fm.oninput=e=>{const k=e.target.dataset.k,f=D.friends[sel];if(!k||!f)return;f[k]=e.target.type=='number'?Math.min(6,Math.max(2,+e.target.value||2)):e.target.value;save();list();clearTimeout(tm);tm=setTimeout(prev,250)};
+L.onclick=e=>{const b=e.target.closest('button'),li=e.target.closest('li');if(!li||li.dataset.i==null)return;const i=+li.dataset.i;
+if(b?.dataset.x){if(confirm('Delete '+D.friends[i].name+"'s tree?")){D.friends.splice(i,1);sel=0;save();list();form()}}else if(b?.dataset.v)full(D.friends[i],studio);else{sel=i;list();form()}};
+$('#add').onclick=()=>{D.friends.push(blank());sel=D.friends.length-1;save();list();form()};
+$('#cp').onclick=()=>navigator.clipboard.writeText(D.friends.map(f=>f.name+': '+f.code).join('\n')).then(()=>alert('Codes copied!'));
+$('#lo').onclick=()=>{D=null;master='';home()};
+$('#ex').onclick=async()=>{const cs=D.friends.map(f=>norm(f.code));if(cs.includes('')||new Set(cs).size<cs.length||cs.includes(norm(master)))return alert('Every friend needs a unique code (and not your master code).');
+const out={m:await seal(D,master),f:[]};for(const f of D.friends)out.f.push({id:await idOf(f.code),b:await seal(f,f.code)});
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.XMAS='+JSON.stringify(out)+';'],{type:'text/javascript'}));a.download='data.js';a.click();XMAS=out;try{delete localStorage.xmasDraft}catch(e){}};
+list();form()}
+home();
+</script></body></html>
