@@ -80,7 +80,7 @@ const target=()=>Date.UTC(mel().getUTCFullYear(),11,24,13);
 function home(){clearInterval(iv);const L=unl();
 app.innerHTML=`<div class="card">${L?`<h1>🎄 It's Christmas!</h1><p>Type your secret code to open your very own tree 🎁</p><input id="cd" placeholder="Your code" autocomplete="off"> <button id="go">Open 🎅</button>`
 :`<h1>🎅 Christmas is coming!</h1><div class="cd">${[['d','days'],['h','hours'],['m','mins'],['s','secs']].map(([k,n])=>`<div><span id="t${k}">00</span><small>${n}</small></div>`).join('')}</div><p>Your tree unlocks at midnight on Christmas morning, Melbourne time 🎁</p><button id="ow">🔑 Owner login</button><div id="ob" hidden><input id="cd" placeholder="Master code" autocomplete="off"> <button id="go">Go</button></div>`}<p id="err"></p></div>`;
-if(!L)$('#ow').onclick=()=>{$('#ow').hidden=true;$('#ob').hidden=false;$('#cd').focus()};$('#go').onclick=()=>go($('#cd').value);$('#cd').onkeydown=e=>e.key=='Enter'&&go(e.target.value);
+if(!L)$('#ow').onclick=()=>{$('#ow').hidden=true;$('#ob').hidden=false;$('#cd').focus()};$('#go').onclick=()=>go($('#cd').value);$('#cd').onkeydown=e=>{if(e.key=='Enter')go(e.target.value)};
 if(!L){const tick=()=>{let s=Math.max(0,(target()-Date.now())/1e3|0);const v={d:s/86400|0,h:s/3600%24|0,m:s/60%60|0,s:s%60};for(const k in v)$('#t'+k).textContent=String(v[k]).padStart(2,'0');if(unl())home()};tick();iv=setInterval(tick,1000)}}
 async function go(code){const er=$('#err');code=code.trim();if(!code)return;er.textContent='✨ checking…';
 if(!XMAS){if(confirm('No trees exist yet. Use "'+code+'" as your master (owner) code? Remember it!')){master=code;try{D=JSON.parse(localStorage.xmasDraft)}catch(e){}if(!D||!D.friends)D={friends:[]};return studio()}er.textContent='';return}
